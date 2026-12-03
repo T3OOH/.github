@@ -20,15 +20,11 @@ colar o ID em Gestão › Marketing e tags (GTM). Detalhes em "Histórico recent
 Entrega anterior (2026-12-03): docs.t3led.com.br funcionando de verdade. Botão Testar em cada
 rota (chama a API de produção), exemplos em cURL/JS/Python/PHP/C#/Java/Go/Ruby/JSON e exportação (OpenAPI 3.1,
 Postman, JSON, Markdown em `/exports/`). ApiDocs #16, Backend #60 + BackendJS #32 (CORS aceita docs.t3led.com.br),
-API na VPS no commit f1d9341. Site publicado por zip via MCP da Hostinger (o deploy automático não existe ainda,
-ver Pendências).
+API na VPS no commit f1d9341. Deploy automático ligado: espelho no GitLab `fbr-dev-group/ApiDocs` (ApiDocs #18),
+como o Frontend; cada merge na main publica sozinho.
 
 ## Pendências e perguntas abertas
 
-- **Deploy automático do docs.t3led.com.br**: nunca foi ligado; o site ficou parado em 6/11 até 03/12. O app da
-  Hostinger no GitHub não tem acesso ao repo `ApiDocs` (o `hosting_deploy` responde "Repository not found"). O
-  usuário precisa liberar o `ApiDocs` em GitHub → T3OOH → Settings → GitHub Apps → Hostinger; depois rodar
-  `hosting_deploy` (domain docs.t3led.com.br, T3OOH/ApiDocs, main, static). Até lá, publicar por zip (README do ApiDocs).
 - **Deploy do Frontend pela Hostinger**: a conexão com o GitHub é uma só para a conta inteira. O app da Hostinger
   precisa ter acesso à organização T3OOH (github.com/settings/installations > Hostinger). Nunca usar "Trocar GitHub
   conta" no hPanel: substitui a conexão e para as implantações dos outros sites.
@@ -104,6 +100,10 @@ Mapa completo do que existe: [MAPA.md](MAPA.md).
 
 ## Histórico recente (mais novo primeiro)
 
+- 2026-12-03 — **Deploy automático do docs.t3led.com.br**: a conexão GitHub da Hostinger é de outra organização,
+  então o ApiDocs ganhou o mesmo espelho do Frontend. Projeto privado `fbr-dev-group/ApiDocs` criado no GitLab, chave
+  de deploy com escrita lá e privada no environment `espelho-gitlab` do ApiDocs (só main), workflow Espelho GitLab
+  (#18) e `hosting_deploy` com auto-deploy no espelho. Testado: o merge do #18 chegou ao servidor sozinho.
 - 2026-12-03 — **Agência de tráfego pago: cargo MARKETING e tracking do site inteiro** (Frontend #83, Backend #62,
   BackendJS #34; docs no ApiDocs #16). Escolha do usuário: agência **sem código** (GTM + painel), IDs ainda não existem.
   - Site (`frontend/src/lib/tags.ts`): GTM só com "Aceitar todos" (Consent Mode v2), só em páginas públicas, em
