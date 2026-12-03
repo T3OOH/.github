@@ -119,7 +119,10 @@ Mapa completo do que existe: [MAPA.md](MAPA.md).
     salva o ID; agência só vê), Guia da agência. MARKETING não entra em /dashboard nem /crm.
   - API: enum `Role` + MARKETING, `MARKETING_ROLES`, `GET/PUT /analytics/tags` (`system_settings` chave `marketing.tags`).
   - Uma sessão paralela (ApiDocs #16) levou junto as mudanças de docs não commitadas desta tarefa: já estão no main.
-
+- 2026-12-03 — **READMEs da organização com a arquitetura atual** (VPS T3Led no lugar de Render + Supabase cloud):
+  perfil da organização, README e MAPA.md do `.github`, Backend (variáveis, rotas por área, banco, publicação pelo
+  `deploy-api.sh`), BackendJS (paridade e destino na VPS) e Frontend (rotas, variáveis, espelho GitLab → Hostinger).
+  ApiDocs ficou com o PR #16 (Testar/exportar), que já atualiza o README. AppT3 e Ambiente já estavam certos.
 - 2026-12-03 — **docs.t3led.com.br**: estava no ar mas desatualizado (sem deploy desde 6/11) e só com exemplos
   estáticos. ApiDocs #16: botão Testar (token só na aba, confirmação antes de escrever), exemplos em 8 linguagens +
   JSON (`assets/snippets.js`), exportações geradas por `scripts/exportar.mjs` em `exports/` (CI confere), página
