@@ -5,7 +5,7 @@
 > commit e PR neste repositório. É assim que o trabalho continua do PC para o notebook e vice-versa.
 > A memória do Claude fica só no computador onde ele roda; o que importa para continuar está aqui.
 
-Atualizado em: 2026-11-25 (PC do Felipe).
+Atualizado em: 2026-12-03 (PC do Felipe).
 
 ## Em andamento
 
@@ -87,6 +87,10 @@ Mapa completo do que existe: [MAPA.md](MAPA.md).
 
 ## Histórico recente (mais novo primeiro)
 
+- 2026-12-03 — **READMEs da organização com a arquitetura atual** (VPS T3Led no lugar de Render + Supabase cloud):
+  perfil da organização, README e MAPA.md do `.github`, Backend (variáveis, rotas por área, banco, publicação pelo
+  `deploy-api.sh`), BackendJS (paridade e destino na VPS) e Frontend (rotas, variáveis, espelho GitLab → Hostinger).
+  ApiDocs ficou com o PR #16 (Testar/exportar), que já atualiza o README. AppT3 e Ambiente já estavam certos.
 - 2026-11-25 — **Erros do registro da Gestão** analisados em [ERROS-GESTOR.md](ERROS-GESTOR.md) (155 erros e
   157 avisos, 35 tipos). A maioria (pooler do Supabase, tabela `meetings`, avisos "Supavisor" que eram da API) acabou
   com a VPS. Corrigidos: Frontend #81 (ignora ruído do Instagram/`window.ethereum`; recarrega sozinho após deploy,
