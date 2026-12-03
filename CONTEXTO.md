@@ -9,13 +9,18 @@ Atualizado em: 2026-12-03 (PC do Felipe).
 
 ## Em andamento
 
-Nada em andamento. Última entrega: erros do registro (ERROS-GESTOR.md, Frontend #81, Backend #59 publicado
-na VPS, commit 93cf320, `/health` e Produção ok). Antes: segurança e LGPD (2026-11-25), tudo publicado: API na VPS (commit e333566,
-`/health` ok), Frontend #79 e #80 no ar, ApiDocs #15 e BackendJS #31 mesclados. No BackendJS ainda faltam
-exportar/excluir conta e a rotina de retenção (só no Backend).
+Nada em andamento. Última entrega (2026-12-03): docs.t3led.com.br funcionando de verdade. Botão Testar em cada
+rota (chama a API de produção), exemplos em cURL/JS/Python/PHP/C#/Java/Go/Ruby/JSON e exportação (OpenAPI 3.1,
+Postman, JSON, Markdown em `/exports/`). ApiDocs #16, Backend #60 + BackendJS #32 (CORS aceita docs.t3led.com.br),
+API na VPS no commit f1d9341. Site publicado por zip via MCP da Hostinger (o deploy automático não existe ainda,
+ver Pendências).
 
 ## Pendências e perguntas abertas
 
+- **Deploy automático do docs.t3led.com.br**: nunca foi ligado; o site ficou parado em 6/11 até 03/12. O app da
+  Hostinger no GitHub não tem acesso ao repo `ApiDocs` (o `hosting_deploy` responde "Repository not found"). O
+  usuário precisa liberar o `ApiDocs` em GitHub → T3OOH → Settings → GitHub Apps → Hostinger; depois rodar
+  `hosting_deploy` (domain docs.t3led.com.br, T3OOH/ApiDocs, main, static). Até lá, publicar por zip (README do ApiDocs).
 - **Deploy do Frontend pela Hostinger**: a conexão com o GitHub é uma só para a conta inteira. O app da Hostinger
   precisa ter acesso à organização T3OOH (github.com/settings/installations > Hostinger). Nunca usar "Trocar GitHub
   conta" no hPanel: substitui a conexão e para as implantações dos outros sites.
@@ -91,6 +96,13 @@ Mapa completo do que existe: [MAPA.md](MAPA.md).
   perfil da organização, README e MAPA.md do `.github`, Backend (variáveis, rotas por área, banco, publicação pelo
   `deploy-api.sh`), BackendJS (paridade e destino na VPS) e Frontend (rotas, variáveis, espelho GitLab → Hostinger).
   ApiDocs ficou com o PR #16 (Testar/exportar), que já atualiza o README. AppT3 e Ambiente já estavam certos.
+- 2026-12-03 — **docs.t3led.com.br**: estava no ar mas desatualizado (sem deploy desde 6/11) e só com exemplos
+  estáticos. ApiDocs #16: botão Testar (token só na aba, confirmação antes de escrever), exemplos em 8 linguagens +
+  JSON (`assets/snippets.js`), exportações geradas por `scripts/exportar.mjs` em `exports/` (CI confere), página
+  "Testar, exemplos e exportar", textos Render → VPS. Backend #60 e BackendJS #32: CORS aceita
+  `https://docs.t3led.com.br` (outras origens seguem bloqueadas); API publicada na VPS (f1d9341). Testado no ar:
+  `/health` e `/localidades/municipios` pelo Testar (200). Exemplos de Java, C# e JS rodaram contra a API real;
+  Go, PHP e Ruby não foram compilados (sem toolchain no PC). Rota nova: rodar `node scripts/exportar.mjs`.
 - 2026-11-25 — **Erros do registro da Gestão** analisados em [ERROS-GESTOR.md](ERROS-GESTOR.md) (155 erros e
   157 avisos, 35 tipos). A maioria (pooler do Supabase, tabela `meetings`, avisos "Supavisor" que eram da API) acabou
   com a VPS. Corrigidos: Frontend #81 (ignora ruído do Instagram/`window.ethereum`; recarrega sozinho após deploy,
