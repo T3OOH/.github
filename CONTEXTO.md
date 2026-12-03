@@ -9,7 +9,15 @@ Atualizado em: 2026-12-03 (PC do Felipe).
 
 ## Em andamento
 
-Nada em andamento. Última entrega (2026-12-03): docs.t3led.com.br funcionando de verdade. Botão Testar em cada
+**Agência de tráfego: cargo MARKETING + tracking do site (2026-12-03).** Mesclado na `main` e testado no navegador
+(API falsa local): Frontend #83 (site já em produção), Backend #62, BackendJS #34 (docs das rotas no ApiDocs #16). **Falta publicar a API**:
+o modo automático bloqueou o SSH na VPS, então o usuário precisa (1) aplicar no T3Led
+`ALTER TYPE "Role" ADD VALUE IF NOT EXISTS 'MARKETING';` (Backend `prisma/migrations/20261203000000_cargo_marketing`)
+e (2) rodar `sh infra/t3led/deploy-api.sh <clone do T3OOH/Backend>`. Sem isso o site funciona, mas o GTM não carrega
+(`/analytics/tags` 404) e ninguém pode receber o cargo Marketing. Depois: criar o contêiner do GTM na conta da T3 e
+colar o ID em Gestão › Marketing e tags (GTM). Detalhes em "Histórico recente".
+
+Entrega anterior (2026-12-03): docs.t3led.com.br funcionando de verdade. Botão Testar em cada
 rota (chama a API de produção), exemplos em cURL/JS/Python/PHP/C#/Java/Go/Ruby/JSON e exportação (OpenAPI 3.1,
 Postman, JSON, Markdown em `/exports/`). ApiDocs #16, Backend #60 + BackendJS #32 (CORS aceita docs.t3led.com.br),
 API na VPS no commit f1d9341. Site publicado por zip via MCP da Hostinger (o deploy automático não existe ainda,
@@ -37,6 +45,10 @@ ver Pendências).
 - **Webmail com a identidade T3 LED**: a Hostinger não deixa personalizar. Opções oferecidas ao usuário:
   (a) webmail próprio em webmail.t3led.com.br (Roundcube/SnappyMail) ou (b) aba de e-mails no T3 Gestor. Sem resposta.
 - `RESEND_FROM` não está definido em produção: vale o remetente padrão "T3 LED".
+- **Agência de tráfego (cargo MARKETING)**: contas da agência = cadastro normal no site + gestão muda o cargo para
+  Marketing em Usuários (só depois da migração). Contêiner do Google Tag Manager deve ser da conta da T3 (agência com
+  acesso de Publicação). O T3 Gestor não conhece o cargo: não deixa entrar (certo), mas a lista de usuários do app
+  mostra "MARKETING" sem rótulo (`RolePolicy.java`), ajustar na próxima versão do app.
 - T3 Gestor (AppT3): tela Indicadores e SLA e menu em grupos estão na `main`, mas só chegam aos usuários
   numa nova versão do app (última publicada: v1.3.0). A tela nova ainda não passou pela auditoria visual.
 - Frontend: o `main` foi reescrito em 2026-11-06 (mesmo conteúdo, outros SHAs). Sempre criar branch do
@@ -92,6 +104,21 @@ Mapa completo do que existe: [MAPA.md](MAPA.md).
 
 ## Histórico recente (mais novo primeiro)
 
+- 2026-12-03 — **Agência de tráfego pago: cargo MARKETING e tracking do site inteiro** (Frontend #83, Backend #62,
+  BackendJS #34; docs no ApiDocs #16). Escolha do usuário: agência **sem código** (GTM + painel), IDs ainda não existem.
+  - Site (`frontend/src/lib/tags.ts`): GTM só com "Aceitar todos" (Consent Mode v2), só em páginas públicas, em
+    `requestIdleCallback`, nunca para equipe logada; ID vem de `GET /analytics/tags` (troca sem deploy). Login, cadastro,
+    senhas, perfil, /dashboard, /crm, /marketing, /reuniao e /assinatura nunca rodam terceiros (recarrega sem o GTM;
+    eventos ficam numa fila da aba). Eventos GA4 sem dados pessoais: virtual_page_view, generate_lead (lead_type,
+    lead_id, value), sign_up, whatsapp/phone/email_click, view_item, add/remove_from_cart, begin_checkout, cta_click
+    (`data-track`), outbound_click, file_download. Catálogo em `MARKETING_EVENTS`.
+  - Aviso de cookies: essencial / Personalizar / Aceitar todos; valores `essential`, `stats`, `all` (`acknowledged` =
+    "Entendi" antigo, vê o aviso novo uma vez). Revogar apaga `_ga`/`_fbp` e recarrega. Política de privacidade atualizada.
+  - Painel `/marketing` (casca da Gestão): Tráfego e leads sem nome/e-mail/empresa (API zera para MARKETING), Links
+    de campanha (UTM + modelos Meta/Google/TikTok/LinkedIn; `fb/ig/an/msg` normalizados), Tags e eventos (gestão
+    salva o ID; agência só vê), Guia da agência. MARKETING não entra em /dashboard nem /crm.
+  - API: enum `Role` + MARKETING, `MARKETING_ROLES`, `GET/PUT /analytics/tags` (`system_settings` chave `marketing.tags`).
+  - Uma sessão paralela (ApiDocs #16) levou junto as mudanças de docs não commitadas desta tarefa: já estão no main.
 - 2026-12-03 — **READMEs da organização com a arquitetura atual** (VPS T3Led no lugar de Render + Supabase cloud):
   perfil da organização, README e MAPA.md do `.github`, Backend (variáveis, rotas por área, banco, publicação pelo
   `deploy-api.sh`), BackendJS (paridade e destino na VPS) e Frontend (rotas, variáveis, espelho GitLab → Hostinger).
