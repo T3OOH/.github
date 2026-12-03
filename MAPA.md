@@ -43,7 +43,7 @@ Desde 2026-11-19 a API, o banco e o Storage rodam na VPS (Docker Compose version
 | [Backend](https://github.com/T3OOH/Backend) | Em produção | 58 desde 2026-07-13 | VPS (T3Led): `infra/t3led/deploy-api.sh` depois do merge | typecheck, build |
 | [BackendJS](https://github.com/T3OOH/BackendJS) | Migração quase completa, não publicado | 30 desde 2026-10-31 | Ainda não publicado (o destino é a VPS; o `render.yaml` é da ideia antiga) | lint, 236 testes, e2e, build + Rust fmt/clippy/test |
 | [AppT3](https://github.com/T3OOH/AppT3) | Em uso pela equipe (v1.3.0) | 40 desde 2026-11-03 | Releases no GitHub | `mvn verify`, ruff, pytest, pacote Windows |
-| [ApiDocs](https://github.com/T3OOH/ApiDocs) | Em produção (público, `noindex`) | 16 desde 2026-11-04 | Hostinger, deploy da `main` | conferência das 89 rotas |
+| [ApiDocs](https://github.com/T3OOH/ApiDocs) | Em produção (público, `noindex`) | 16 desde 2026-11-04 | Hostinger: por zip (MCP da Hostinger) até o app da Hostinger ter acesso ao repositório; então, deploy da `main` | conferência das 89 rotas |
 | [Ambiente](https://github.com/T3OOH/Ambiente) | Pronto | — | — | `docker compose config`, shellcheck |
 | [.github](https://github.com/T3OOH/.github) | Padrões da organização | — | — | — |
 
@@ -90,7 +90,7 @@ flowchart LR
     PR --> CI{CI<br/>lint · testes · build}
     CI -- vermelho --> B
     CI -- verde --> M[Squash merge<br/>na main]
-    M --> D[Deploy<br/>Hostinger automático<br/>API: deploy-api.sh na VPS]
+    M --> D[Deploy<br/>Frontend: Hostinger automático<br/>API: deploy-api.sh na VPS<br/>ApiDocs: zip]
     D --> P{Produção<br/>espera o deploy e<br/>confere as URLs}
     P -- falhou --> A[Aviso por e-mail<br/>do GitHub]
     M -. AppT3 .-> T[tag vX.Y.Z] --> R[Release .msi]
@@ -100,7 +100,7 @@ flowchart LR
 | --- | --- | --- |
 | CI | `.github/workflows/ci.yml` de cada repositório | GitHub Actions, em todo PR e push na `main` |
 | Merge | GitHub, só *squash*, branch apagada | Responsável (ou automático com CI verde) |
-| Deploy | Hostinger (Frontend pelo espelho GitLab, ApiDocs) · VPS T3Led (Backend) | Hostinger automático ao mudar a `main`; Backend à mão com `sh infra/t3led/deploy-api.sh <clone>` (migração do Prisma antes) |
+| Deploy | Hostinger (Frontend pelo espelho GitLab, ApiDocs) · VPS T3Led (Backend) | Frontend automático ao mudar a `main`; ApiDocs por zip enquanto o deploy do GitHub não é ligado (ver README do ApiDocs); Backend à mão com `sh infra/t3led/deploy-api.sh <clone>` (migração do Prisma antes) |
 | Produção | `.github/workflows/producao.yml` → [workflow reutilizável](.github/workflows/verificar-producao.yml) | GitHub Actions. No Backend espera o `/health` responder o commit novo (`RENDER_GIT_COMMIT`) |
 | Keepalive | `Backend/.github/workflows/keepalive.yml` | A cada 10 min (herança do Render; dispensável na VPS) |
 | Dependências | Dependabot (npm, Maven, pip, Docker, Actions) | Segunda-feira; Actions mensal |
