@@ -9,13 +9,11 @@ Atualizado em: 2026-12-03 (PC do Felipe).
 
 ## Em andamento
 
-**Agência de tráfego: cargo MARKETING + tracking do site (2026-12-03).** Mesclado na `main` e testado no navegador
-(API falsa local): Frontend #83 (site já em produção), Backend #62, BackendJS #34 (docs das rotas no ApiDocs #16). **Falta publicar a API**:
-o modo automático bloqueou o SSH na VPS, então o usuário precisa (1) aplicar no T3Led
-`ALTER TYPE "Role" ADD VALUE IF NOT EXISTS 'MARKETING';` (Backend `prisma/migrations/20261203000000_cargo_marketing`)
-e (2) rodar `sh infra/t3led/deploy-api.sh <clone do T3OOH/Backend>`. Sem isso o site funciona, mas o GTM não carrega
-(`/analytics/tags` 404) e ninguém pode receber o cargo Marketing. Depois: criar o contêiner do GTM na conta da T3 e
-colar o ID em Gestão › Marketing e tags (GTM). Detalhes em "Histórico recente".
+**Agência de tráfego: cargo MARKETING + tracking do site (2026-12-03).** Tudo em produção: Frontend #83, Backend #62
+(API na VPS no commit e1b8024, `/analytics/tags` responde `{"gtmId":null}`), BackendJS #34, docs no ApiDocs #16.
+Migração `MARKETING` aplicada no T3Led à mão (o `_prisma_migrations` não registra as migrações desde 06/11, igual às
+anteriores). **Falta só o usuário**: criar o contêiner do GTM na conta da T3 e colar o ID em Gestão › Marketing e tags
+(GTM); até lá o site não carrega GTM nenhum. Detalhes em "Histórico recente".
 
 Entrega anterior (2026-12-03): docs.t3led.com.br funcionando de verdade. Botão Testar em cada
 rota (chama a API de produção), exemplos em cURL/JS/Python/PHP/C#/Java/Go/Ruby/JSON e exportação (OpenAPI 3.1,
@@ -42,7 +40,7 @@ como o Frontend; cada merge na main publica sozinho.
   (a) webmail próprio em webmail.t3led.com.br (Roundcube/SnappyMail) ou (b) aba de e-mails no T3 Gestor. Sem resposta.
 - `RESEND_FROM` não está definido em produção: vale o remetente padrão "T3 LED".
 - **Agência de tráfego (cargo MARKETING)**: contas da agência = cadastro normal no site + gestão muda o cargo para
-  Marketing em Usuários (só depois da migração). Contêiner do Google Tag Manager deve ser da conta da T3 (agência com
+  Marketing em Usuários (migração já aplicada). Contêiner do Google Tag Manager deve ser da conta da T3 (agência com
   acesso de Publicação). O T3 Gestor não conhece o cargo: não deixa entrar (certo), mas a lista de usuários do app
   mostra "MARKETING" sem rótulo (`RolePolicy.java`), ajustar na próxima versão do app.
 - T3 Gestor (AppT3): tela Indicadores e SLA e menu em grupos estão na `main`, mas só chegam aos usuários
