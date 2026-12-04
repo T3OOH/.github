@@ -5,7 +5,7 @@
 > commit e PR neste repositório. É assim que o trabalho continua do PC para o notebook e vice-versa.
 > A memória do Claude fica só no computador onde ele roda; o que importa para continuar está aqui.
 
-Atualizado em: 2026-12-03 (PC do Felipe).
+Atualizado em: 2026-12-04 (PC do Felipe).
 
 ## Em andamento
 
@@ -98,6 +98,22 @@ Mapa completo do que existe: [MAPA.md](MAPA.md).
 
 ## Histórico recente (mais novo primeiro)
 
+- 2026-12-04 — **Teste de ponta a ponta do painel de Marketing**:
+  - Ambiente: API descartável na VPS (mesma imagem e1b8024, Postgres vazio `t3teste-*`, já removido), com túnel
+    para o site local.
+  - Confirmado:
+    - o ID salvo na tela Tags vai para a API e o site carrega `gtm.js?id=` com ele;
+    - a equipe logada não carrega o GTM;
+    - `generate_lead` chega sem dados pessoais;
+    - o lead aparece para a gestão completo e para o MARKETING sem nome, e-mail ou empresa;
+    - o MARKETING é barrado em /dashboard, /crm, /users e PUT tags;
+    - IDs inválidos ou scripts são recusados;
+    - o link UTM `ig` é atribuído a instagram.
+  - Em produção, sem login: aviso novo, consent, eventos do funil e cliques de WhatsApp e e-mail.
+  - Bug achado e corrigido (Frontend #84): as estatísticas próprias contavam a equipe logada e as páginas
+    /marketing; agora ignoram ADMIN/MANAGER/COMERCIAL/MARKETING e /marketing e /reuniao.
+  - Para repetir: gerar o SQL com `prisma migrate diff --from-empty --to-schema`, criar usuários e sessão com
+    `startSession` dentro do contêiner (sem reCAPTCHA) e fazer o túnel `-L 3333:127.0.0.1:<porta>`.
 - 2026-12-03 — **Deploy automático do docs.t3led.com.br**: a conexão GitHub da Hostinger é de outra organização,
   então o ApiDocs ganhou o mesmo espelho do Frontend. Projeto privado `fbr-dev-group/ApiDocs` criado no GitLab, chave
   de deploy com escrita lá e privada no environment `espelho-gitlab` do ApiDocs (só main), workflow Espelho GitLab
