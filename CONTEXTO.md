@@ -9,7 +9,15 @@ Atualizado em: 2026-12-04 (PC do Felipe).
 
 ## Em andamento
 
-**Agência de tráfego: cargo MARKETING + tracking do site (2026-12-03).** Tudo em produção: Frontend #83, Backend #62
+**Site fora do ar → servido pela VPS (2026-12-07).** A Hostinger cancelou o plano de hospedagem (t3led.com.br,
+docs, fbrdev.com.br) por um pedido de reembolso da fatura H_56381430. Site e docs agora rodam na VPS 200.141.21.97:
+contêiner estático `t3led-web` (caddy, 127.0.0.1:8012, `/opt/t3led/web`, regras do antigo .htaccess no Caddyfile)
+atrás do Caddy de borda (`/opt/fbrdev/edge/sites/t3led.caddy`). Publicar: `sh deploy-web.sh site|docs <pasta>`
+(FBR-Dev-Technology/Backend `infra/t3led/web`, PR #1 aberto, não mesclado). DNS no hPanel: A `@` e A `docs` →
+200.141.21.97, AAAA da Hostinger removido; e-mail/TXT intactos. **Falta**: deploy automático pelo GitHub Actions
+(Frontend e ApiDocs → SSH na VPS; os espelhos GitLab para Hostinger perderam sentido) e decidir fbrdev.com.br.
+
+Entrega anterior: **Agência de tráfego: cargo MARKETING + tracking do site (2026-12-03).** Tudo em produção: Frontend #83, Backend #62
 (API na VPS no commit e1b8024, `/analytics/tags` responde `{"gtmId":null}`), BackendJS #34, docs no ApiDocs #16.
 Migração `MARKETING` aplicada no T3Led à mão (o `_prisma_migrations` não registra as migrações desde 06/11, igual às
 anteriores). **Falta só o usuário**: criar o contêiner do GTM na conta da T3 e colar o ID em Gestão › Marketing e tags
@@ -97,6 +105,8 @@ Mapa completo do que existe: [MAPA.md](MAPA.md).
 - Merge via `gh api -X PUT repos/T3OOH/<repo>/pulls/<n>/merge -f merge_method=squash`.
 
 ## Histórico recente (mais novo primeiro)
+
+- 2026-12-07: hospedagem Hostinger cancelada (reembolso); site e docs migrados para a VPS (contêiner t3led-web + Caddy de borda), DNS apontado para 200.141.21.97. Infra em FBR-Dev-Technology/Backend PR #1.
 
 - 2026-12-04 — **Teste de ponta a ponta do painel de Marketing**:
   - Ambiente: API descartável na VPS (mesma imagem e1b8024, Postgres vazio `t3teste-*`, já removido), com túnel
