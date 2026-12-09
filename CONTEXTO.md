@@ -9,10 +9,13 @@ Atualizado em: 2026-12-04 (PC do Felipe).
 
 ## Em andamento
 
-**Página Leads em planilha (2026-12-09).** `/dashboard/leads` (Gestão › Vendas): todos os leads do site com
-telefone, e-mail, mensagem e origem, busca, filtros e exportação CSV (Excel). Rota `GET /analytics/leads` (ADMIN/MANAGER).
-Backend #66, BackendJS #36, Frontend #86, ApiDocs #19; API na VPS no commit 8d77fcf, site e docs publicados com
-`deploy-web.sh`. GTM da agência (GTM-KF4626NZ) gravado e testado: generate_lead e whatsapp_click chegam ao dataLayer.
+**Página Leads em planilha (2026-12-09).** `/dashboard/leads` (Gestão) e `/marketing/leads` (agência): toda
+interação do site — com contato (formulário, IA T3 = kind CHAT, orçamentos, pedidos, cadastros) e cliques anônimos
+no WhatsApp, telefone e e-mail (`analytics_events` phone_click/email_click novos) — com busca, filtros e CSV (Excel).
+Rota `GET /analytics/leads` (ADMIN/MANAGER/MARKETING). **Mudança de regra**: por decisão do usuário em 2026-12-09 o
+cargo MARKETING vê a planilha COM dados de contato (antes não via dado pessoal). Pendente com o usuário: contrato de
+operador (LGPD) com a agência e citar a agência na Política de Privacidade. Backend #66/#67, BackendJS #36/#37,
+Frontend #86/#87, ApiDocs #19/#20; API na VPS no commit 0621283, site e docs publicados com `deploy-web.sh`. GTM da agência (GTM-KF4626NZ) gravado e testado: generate_lead e whatsapp_click chegam ao dataLayer.
 Lead de teste "TESTE GTM (apagar)" ficou no banco. O formulário de contato não vira negócio no CRM nem avisa
 ninguém (só abre o WhatsApp do atendente) — melhoria possível.
 
