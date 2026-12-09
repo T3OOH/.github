@@ -9,7 +9,14 @@ Atualizado em: 2026-12-04 (PC do Felipe).
 
 ## Em andamento
 
-**Site fora do ar → servido pela VPS (2026-12-07).** A Hostinger cancelou o plano de hospedagem (t3led.com.br,
+**Página Leads em planilha (2026-12-09).** `/dashboard/leads` (Gestão › Vendas): todos os leads do site com
+telefone, e-mail, mensagem e origem, busca, filtros e exportação CSV (Excel). Rota `GET /analytics/leads` (ADMIN/MANAGER).
+Backend #66, BackendJS #36, Frontend #86, ApiDocs #19; API na VPS no commit 8d77fcf, site e docs publicados com
+`deploy-web.sh`. GTM da agência (GTM-KF4626NZ) gravado e testado: generate_lead e whatsapp_click chegam ao dataLayer.
+Lead de teste "TESTE GTM (apagar)" ficou no banco. O formulário de contato não vira negócio no CRM nem avisa
+ninguém (só abre o WhatsApp do atendente) — melhoria possível.
+
+Entrega anterior: **Site fora do ar → servido pela VPS (2026-12-07).** A Hostinger cancelou o plano de hospedagem (t3led.com.br,
 docs, fbrdev.com.br) por um pedido de reembolso da fatura H_56381430. Site e docs agora rodam na VPS 200.141.21.97:
 contêiner estático `t3led-web` (caddy, 127.0.0.1:8012, `/opt/t3led/web`, regras do antigo .htaccess no Caddyfile)
 atrás do Caddy de borda (`/opt/fbrdev/edge/sites/t3led.caddy`). Publicar: `sh deploy-web.sh site|docs <pasta>`
@@ -106,6 +113,8 @@ Mapa completo do que existe: [MAPA.md](MAPA.md).
 
 ## Histórico recente (mais novo primeiro)
 
+- 2026-12-09: GTM-KF4626NZ da agência ativo; página Leads (planilha + CSV) e rota GET /analytics/leads publicadas (API 8d77fcf).
+- 2026-12-09: mapa sem tiles (403 do OpenStreetMap) por Referrer-Policy no-referrer no proxy; corrigido para strict-origin-when-cross-origin no t3led.caddy.
 - 2026-12-07: hospedagem Hostinger cancelada (reembolso); site e docs migrados para a VPS (contêiner t3led-web + Caddy de borda), DNS apontado para 200.141.21.97. Infra em FBR-Dev-Technology/Backend PR #1.
 
 - 2026-12-04 — **Teste de ponta a ponta do painel de Marketing**:
