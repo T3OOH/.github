@@ -10,14 +10,14 @@ Atualizado em: 2026-12-04 (PC do Felipe).
 ## Em andamento
 
 **Ajustes da T3 na página T3 Solution (2026-12-10).** PDF "Alterações site T3 LED Solution" (11 pedidos),
-Frontend #88 mesclado (commit 4e3d6b7). **Ainda não publicado na VPS** (aguardando o usuário autorizar o
-`deploy-web.sh site`). Feito: logo reabre a escolha OOH x Solution; menu próprio na /solution; balão e botões
+Frontend #88 mesclado (commit 4e3d6b7), publicado na VPS em 2026-12-10 (deploy-web.sh site).
+Feito: logo reabre a escolha OOH x Solution; menu próprio na /solution; balão e botões
 da Solution abrem o WhatsApp do comercial (IA só na OOH); textos novos das aplicações (Renda extra); seções
 Solução completa, Tecnologia e Dúvidas (FAQ); "Quero um projeto como este" nas fotos do portfólio; ícone do
 WhatsApp no rodapé; chamada "Quer um painel de LED?"; formulário de orçamento removido da página.
 Falta da T3: fotos de cada aplicação (preencher `SPACES[].image` em pages/Solution.tsx, arquivos em
 public/solution/aplicacoes/) e o datasheet dos painéis para a seção Tecnologia. Fotos de projetos entram
-pela Gestão (portfólio da Solution).
+pela Gestão (portfólio da Solution); hoje só 1 foto cadastrada.
 
 **Página Leads em planilha (2026-12-09).** `/dashboard/leads` (Gestão) e `/marketing/leads` (agência): toda
 interação do site — com contato (formulário, IA T3 = kind CHAT, orçamentos, pedidos, cadastros) e cliques anônimos
