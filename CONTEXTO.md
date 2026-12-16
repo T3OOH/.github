@@ -9,6 +9,11 @@ Atualizado em: 2026-12-04 (PC do Felipe).
 
 ## Em andamento
 
+**Domínio t3led.com (2026-12-15).** Comprado pelo usuário na Hostinger. DNS: A @ → 200.141.21.97 (VPS), www é
+CNAME para t3led.com. No Caddy da VPS (`/opt/fbrdev/edge/sites/t3led.caddy`, backup em
+/root/t3led.caddy.bak-20261215) t3led.com e www.t3led.com fazem 301 para https://t3led.com.br{uri}. Mudança no
+branch infra/t3led-site-na-vps (FBR.Dev/Backend PR #1, ainda aberto), commit 0cdd337.
+
 **Ajustes da T3 na página T3 Solution (2026-12-10).** PDF "Alterações site T3 LED Solution" (11 pedidos),
 Frontend #88 mesclado (commit 4e3d6b7), publicado na VPS em 2026-12-10 (deploy-web.sh site).
 Feito: logo reabre a escolha OOH x Solution; menu próprio na /solution; balão e botões
