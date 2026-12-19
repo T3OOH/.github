@@ -13,6 +13,10 @@ Atualizado em: 2026-12-04 (PC do Felipe).
 CNAME para t3led.com. No Caddy da VPS (`/opt/fbrdev/edge/sites/t3led.caddy`, backup em
 /root/t3led.caddy.bak-20261215) t3led.com e www.t3led.com fazem 301 para https://t3led.com.br{uri}. Mudança no
 branch infra/t3led-site-na-vps (FBR.Dev/Backend PR #1, ainda aberto), commit 0cdd337.
+**t3solution.com.br (2026-12-19).** Mesmo esquema: A @ → 200.141.21.97 na Hostinger; no Caddy a raiz vai para
+https://t3led.com.br/solution e os outros caminhos para t3led.com.br{uri} (commit 71103a7, backup
+/root/t3led.caddy.bak-20261219). Domínio registrado no dia: esperando o Registro.br publicar na zona .br;
+depois disso o Caddy emite o HTTPS sozinho. Conferir com `curl -sI https://t3solution.com.br`.
 
 **Ajustes da T3 na página T3 Solution (2026-12-10).** PDF "Alterações site T3 LED Solution" (11 pedidos),
 Frontend #88 mesclado (commit 4e3d6b7), publicado na VPS em 2026-12-10 (deploy-web.sh site).
