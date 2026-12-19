@@ -20,8 +20,10 @@ depois disso o Caddy emite o HTTPS sozinho. Conferir com `curl -sI https://t3sol
 (Publicado e com HTTPS no mesmo dia.)
 **Google Workspace no t3led.com (2026-12-19).** E-mail joao@t3led.com. DNS na Hostinger: TXT de verificação do
 Google, MX 1 smtp.google.com, SPF `v=spf1 include:_spf.google.com ~all`, DMARC `p=none` (saíram os bloqueios de
-e-mail da Hostinger). Falta: DKIM (a chave sai no Admin do Google, em Gmail → Autenticar e-mail) e, se quiserem,
-o t3solution.com.br como domínio extra no Workspace.
+e-mail da Hostinger). Falta: DKIM (a chave sai no Admin do Google, em Gmail → Autenticar e-mail).
+Mesmo MX, SPF e DMARC `p=none` também em **t3led.com.br** e **t3solution.com.br** (nenhum recebia e-mail; o
+Resend do site usa o subdomínio send.t3led.com.br e não foi tocado). Falta: os códigos de verificação do Google
+para t3led.com.br e t3solution.com.br (adicionar como domínios no Admin) e o DKIM de cada domínio.
 
 **Ajustes da T3 na página T3 Solution (2026-12-10).** PDF "Alterações site T3 LED Solution" (11 pedidos),
 Frontend #88 mesclado (commit 4e3d6b7), publicado na VPS em 2026-12-10 (deploy-web.sh site).
