@@ -17,6 +17,11 @@ branch infra/t3led-site-na-vps (FBR.Dev/Backend PR #1, ainda aberto), commit 0cd
 https://t3led.com.br/solution e os outros caminhos para t3led.com.br{uri} (commit 71103a7, backup
 /root/t3led.caddy.bak-20261219). Domínio registrado no dia: esperando o Registro.br publicar na zona .br;
 depois disso o Caddy emite o HTTPS sozinho. Conferir com `curl -sI https://t3solution.com.br`.
+(Publicado e com HTTPS no mesmo dia.)
+**Google Workspace no t3led.com (2026-12-19).** E-mail joao@t3led.com. DNS na Hostinger: TXT de verificação do
+Google, MX 1 smtp.google.com, SPF `v=spf1 include:_spf.google.com ~all`, DMARC `p=none` (saíram os bloqueios de
+e-mail da Hostinger). Falta: DKIM (a chave sai no Admin do Google, em Gmail → Autenticar e-mail) e, se quiserem,
+o t3solution.com.br como domínio extra no Workspace.
 
 **Ajustes da T3 na página T3 Solution (2026-12-10).** PDF "Alterações site T3 LED Solution" (11 pedidos),
 Frontend #88 mesclado (commit 4e3d6b7), publicado na VPS em 2026-12-10 (deploy-web.sh site).
