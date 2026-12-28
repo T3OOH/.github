@@ -5,9 +5,17 @@
 > commit e PR neste repositório. É assim que o trabalho continua do PC para o notebook e vice-versa.
 > A memória do Claude fica só no computador onde ele roda; o que importa para continuar está aqui.
 
-Atualizado em: 2026-12-04 (PC do Felipe).
+Atualizado em: 2026-12-28 (PC do Felipe).
 
 ## Em andamento
+
+**Tag do Google Ads no site (2026-12-28).** O Google Ads dizia "tag não detectada" (AW-10979251055). Decisão do
+usuário: fazer funcionar para a agência. Frontend #92 mesclado (f961254): `lib/tags.ts` carrega a tag do Google Ads
+nas páginas públicas em modo restrito (Consent Mode negado, sem cookies) até a escolha; "Aceitar todos" libera; recusar
+recarrega sem a tag. GTM continua só com o aceite e é onde ficam as conversões (generate_lead e whatsapp_click).
+`allow_enhanced_conversions: false` de propósito: a conta está com coleta automática de e-mail ligada. Aviso de cookies
+e Política de Privacidade atualizados (base: legítimo interesse; a T3 deve validar).
+**Falta publicar na VPS** (`deploy-web.sh site`, build da main) e repetir o teste no Google Ads.
 
 **Domínio t3led.com (2026-12-15).** Comprado pelo usuário na Hostinger. DNS: A @ → 200.141.21.97 (VPS), www é
 CNAME para t3led.com. No Caddy da VPS (`/opt/fbrdev/edge/sites/t3led.caddy`, backup em
