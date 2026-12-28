@@ -15,7 +15,7 @@ nas páginas públicas em modo restrito (Consent Mode negado, sem cookies) até 
 recarrega sem a tag. GTM continua só com o aceite e é onde ficam as conversões (generate_lead e whatsapp_click).
 `allow_enhanced_conversions: false` de propósito: a conta está com coleta automática de e-mail ligada. Aviso de cookies
 e Política de Privacidade atualizados (base: legítimo interesse; a T3 deve validar).
-**Falta publicar na VPS** (`deploy-web.sh site`, build da main) e repetir o teste no Google Ads.
+Publicado na VPS em 2026-12-28 e conferido no ar. Falta o usuário repetir o teste no Google Ads.
 
 **Domínio t3led.com (2026-12-15).** Comprado pelo usuário na Hostinger. DNS: A @ → 200.141.21.97 (VPS), www é
 CNAME para t3led.com. No Caddy da VPS (`/opt/fbrdev/edge/sites/t3led.caddy`, backup em
